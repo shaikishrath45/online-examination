@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row align-items-center">
+  <div class="col-md-7">
+    <h1 class="display-5 fw-bold text-primary mb-3">Welcome to EduTest</h1>
+    <p class="lead">A secure, scalable monolithic online examination platform for Students, Instructors, and Admins.</p>
+    <div class="mt-4">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2">Get Started</a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">Login</a>
+    </div>
+  </div>
+  <div class="col-md-5 text-center">
+    <div class="card shadow-lg border-0 gradient-card">
+      <div class="card-body">
+        <h5 class="card-title">Key Features</h5>
+        <ul class="list-unstyled text-start small mt-3">
+          <li>✔ Student exam portal with live timer</li>
+          <li>✔ Instructor exam creation & result publishing</li>
+          <li>✔ Admin analytics & user management</li>
+          <li>✔ Dockerized deployment with Postgres</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

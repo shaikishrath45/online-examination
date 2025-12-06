@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: edutest-web
+    depends_on:
+      - db
+    environment:
+      SECRET_KEY: "change-this-in-production"
+      DB_USER: "edutest"
+      DB_PASSWORD: "edutest"
+      DB_HOST: "db"
+      DB_PORT: "5432"
+      DB_NAME: "edutest"
+      FLASK_ENV: "production"
+    ports:
+      - "8000:5000"
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    container_name: edutest-db
+    environment:
+      POSTGRES_USER: "edutest"
+      POSTGRES_PASSWORD: "edutest"
+      POSTGRES_DB: "edutest"
+    volumes:
+      - edutest_db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    restart: unless-stopped
+
+volumes:
+  edutest_db_data:

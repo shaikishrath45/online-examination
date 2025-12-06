@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Exam</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input name="title" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea name="description" class="form-control"></textarea>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Duration (minutes)</label>
+      <input name="duration_minutes" type="number" class="form-control" required>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Total Marks</label>
+      <input name="total_marks" type="number" class="form-control" required>
+    </div>
+    <div class="col-md-4 mb-3 d-flex align-items-center">
+      <div class="form-check mt-3">
+        <input class="form-check-input" type="checkbox" name="is_published" id="is_published" value="1">
+        <label class="form-check-label" for="is_published">Publish immediately</label>
+      </div>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Create Exam</button>
+</form>
+{% endblock %}

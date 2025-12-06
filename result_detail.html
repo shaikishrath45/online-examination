@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Result: {{ result.exam.title }}</h2>
+<p>Status: {{ result.status|capitalize }}</p>
+<p>Score: <strong>{{ result.score }}</strong> / {{ result.max_score }}</p>
+<hr>
+<h4>Answers</h4>
+{% for a in result.answers %}
+  <div class="mb-3">
+    <p><strong>Q{{ loop.index }}.</strong> {{ a.question.text }}</p>
+    <p>Your answer: {{ a.given_answer or 'N/A' }}</p>
+    <p>Marks: {{ a.obtained_marks if a.obtained_marks is not none else 'Pending' }}</p>
+  </div>
+{% endfor %}
+{% endblock %}

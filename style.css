@@ -1,0 +1,4 @@
+body { background: #f5f7fb; }
+.gradient-card { background: linear-gradient(135deg, #4e73df, #1cc88a); color: #fff; }
+.stat-card h3 { font-weight: 700; }
+.navbar-brand { letter-spacing: 0.05em; }

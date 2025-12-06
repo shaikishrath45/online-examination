@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Results</h2>
+{% if results %}
+  <ul class="list-group mt-3">
+    {% for r in results %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ r.exam.title }}</strong><br>
+          <small>{{ r.status|capitalize }} • Score: {{ r.score }}/{{ r.max_score }}</small>
+        </div>
+        <a href="{{ url_for('student.result_detail', result_id=r.id) }}" class="btn btn-sm btn-outline-secondary">Details</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted mt-3">No results yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Exam-wise Reports</h2>
+<table class="table table-striped mt-3">
+  <thead><tr><th>Exam</th><th>Attempts</th><th>Average Score</th></tr></thead>
+  <tbody>
+    {% for row in data %}
+      <tr>
+        <td>{{ row.exam.title }}</td><td>{{ row.attempts }}</td><td>{{ row.avg_score }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

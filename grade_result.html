@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Grade Result - {{ result.exam.title }}</h2>
+<p>Student ID: {{ result.student_id }}</p>
+<form method="post">
+  {% for a in result.answers %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <p><strong>Q{{ loop.index }}.</strong> {{ a.question.text }}</p>
+        <p>Answer: {{ a.given_answer }}</p>
+        {% if a.question.question_type == 'descriptive' %}
+          <label class="form-label">Marks</label>
+          <input name="answer_{{ a.id }}" type="number" step="0.5" class="form-control" value="{{ a.obtained_marks or 0 }}">
+        {% else %}
+          <p>Marks: {{ a.obtained_marks }}</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  <button name="action" value="save" class="btn btn-secondary">Save</button>
+  <button name="action" value="publish" class="btn btn-success">Save & Publish</button>
+</form>
+{% endblock %}
